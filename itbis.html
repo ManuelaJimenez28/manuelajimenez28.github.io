@@ -25,6 +25,15 @@
     const incluido = document.getElementById("incluido").checked;
     const resultado = document.getElementById("resultado");
 
+    <button id="borrar">Limpiar</button>
+    const btn = document.getElementById("borrar");
+
+btn.addEventListener("click", () => {
+  document.getElementById("monto").value = "";          // vacía el monto
+  document.getElementById("incluido").checked = false;  // desmarca la casilla
+  document.getElementById("resultado").textContent = ""; // borra el resultado
+  document.getElementById("monto").focus();             // pone el cursor en el monto
+});
     if (monto <= 0) {
       resultado.textContent = "Escribe un monto mayor que cero.";
       return;
