@@ -17,4 +17,28 @@
 
   <div id="resultado"></div>
 </body>
+<script>
+  const boton = document.getElementById("calcular");
+
+  boton.addEventListener("click", () => {
+    const monto = Number(document.getElementById("monto").value);
+    const incluido = document.getElementById("incluido").checked;
+    const resultado = document.getElementById("resultado");
+
+    if (monto <= 0) {
+      resultado.textContent = "Escribe un monto mayor que cero.";
+      return;
+    }
+
+    const subtotal = incluido ? monto / 1.18 : monto;
+    const itbis = subtotal * 0.18;
+    const total = subtotal + itbis;
+
+    resultado.innerHTML = `
+      <p>Subtotal: RD$ ${subtotal.toFixed(2)}</p>
+      <p>ITBIS (18%): RD$ ${itbis.toFixed(2)}</p>
+      <p><strong>Total: RD$ ${total.toFixed(2)}</strong></p>
+    `;
+  });
+</script>
 </html>
